@@ -1,0 +1,28 @@
+$webConfig = @"
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <system.webServer>
+        <rewrite>
+            <rules>
+                <rule name="ChiselTepProxy" stopProcessing="true">
+                    <match url="(.*)" />
+                    <action type="Rewrite" url="http://127.0.0{R:1}" />
+                </rule>
+            </rules>
+        </rewrite>
+    </system.webServer>
+</configuration>
+"@
+
+Set-Content -Path "C:\inetpub\wwwroot\tep\web.config" -Value $webConfig -Encoding UTF8
+
+
+
+enc command set proxy true
+
+UwBlAHQALQBXAGUAYgBDAG8AbgBmAGkAZwB1AHIAYQB0AGkAbwBuAFAAcgBvAHAAZQByAHQAeQAgAC0AUABTAFAAYQB0AGgAIAAiAE0AQQBDAEgASQBOAEUALwBXAEUAQgBSAFAATwBUAC8AQQBQAFAASABPAFMAVAAiACAALQBGAGkAbAB0AGUAcgAgACIAcwB5AHMAdABlAG0ALgB3AGUAYgBTAGUAcgB2AGUAcgAvAHAAcgBvAHgAeQAiACAALQBOAGEAbQBlACAAIgBlAG4AYQBiAGwAZQBkACIAIAAtAFYAYQBsAHUAZQAgACIAVAByAHUAZQAiAA==
+
+
+enc command set proxy false
+
+UwBlAHQALQBXAGUAYgBDAG8AbgBmAGkAZwB1AHIAYQB0AGkAbwBuAFAAcgBvAHAAZQByAHQAeQAgAC0AUABTAFAAYQB0AGgAIAAiAE0AQQBDAEgASQBOAEUALwBXAEUAQgBSAFAATwBUAC8AQQBQAFAASABPAFMAVAAiACAALQBGAGkAbAB0AGUAcgAgACIAcwB5AHMAdABlAG0ALgB3AGUAYgBTAGUAcgB2AGUAcgAvAHAAcgBvAHgAeQAiACAALQBOAGEAbQBlACAAIgBlAG4AYQBiAGwAZQBkACIAIAAtAFYAYQBsAHUAZQAgACIAZgBhAGwAcwBlACIA
